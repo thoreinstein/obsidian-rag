@@ -1,0 +1,6 @@
+{
+  "name": "obsidian-rag",
+  "version": "1.0.0",
+  "description": "Obsidian vault integration with local RAG capabilities for Claude Code",
+  "repository": "https://github.com/thoreinstein/obsidian-rag"
+}

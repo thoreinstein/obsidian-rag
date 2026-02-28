@@ -1,0 +1,6 @@
+node_modules/
+.DS_Store
+*.log
+
+# Override global gitignore: dist/ is committed (built artifact)
+!dist/

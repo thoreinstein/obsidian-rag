@@ -1,0 +1,49 @@
+# obsidian-rag
+
+Claude Code plugin providing Obsidian vault integration with local RAG (Retrieval Augmented Generation).
+
+## Architecture
+
+- **MCP Server** (`src/index.ts`): Exposes 14 tools via the Model Context Protocol over stdio. Also supports one-shot CLI mode for hook scripts.
+- **Embedder** (`src/rag/embedder.ts`): Local embedding via `@xenova/transformers` (all-MiniLM-L6-v2). Singleton pattern.
+- **Vector Store** (`src/rag/store.ts`): LanceDB-backed vector store with incremental indexing and md5-based change detection.
+
+## Build
+
+```bash
+npm install
+npm run build
+```
+
+The build uses esbuild to bundle into `dist/index.js` (committed to the repo). Native dependencies (`@lancedb/lancedb`, `onnxruntime-node`, `sharp`) are externalized.
+
+## Key Constraints
+
+- **onnxruntime-node pinned to 1.14.0**: Required by `@xenova/transformers 2.17.x`. Do not upgrade.
+- **Native deps externalized**: The esbuild bundle excludes `@lancedb/lancedb`, `onnxruntime-node`, and `sharp` — they load from `node_modules` at runtime.
+- **dist/ is committed**: The built artifact is checked in so the plugin works without a build step after clone + `npm install`.
+
+## Data Paths
+
+- Config: `~/.obsidian-rag.config.json`
+- LanceDB: `~/.obsidian-rag-lancedb/`
+- File hashes: `~/.obsidian-rag-file-hashes.json`
+
+## Environment Variables
+
+- `OBSIDIAN_VAULT_PATH`: Default vault path (overrides config file)
+- `OBSIDIAN_RAG_MIN_CHUNK_CHARS`: Minimum chunk size (default 40)
+- `OBSIDIAN_RAG_MAX_CHUNK_CHARS`: Maximum chunk size (default 1800)
+- `OBSIDIAN_RAG_TARGET_CHUNK_CHARS`: Target chunk size for merging (default 700)
+- `OBSIDIAN_RAG_EMBED_BATCH_SIZE`: Embedding batch size (default 48)
+
+## Plugin Structure
+
+```
+.claude-plugin/plugin.json   # Plugin manifest
+.mcp.json                    # MCP server config
+skills/                      # 7 skills (obsidian-companion, research, journal, index, vault, search, links)
+agents/                      # 2 agents (researcher, librarian)
+hooks/hooks.json             # PostToolUse reindex hook + SessionStart vault status
+scripts/                     # Hook shell scripts
+```
