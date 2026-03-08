@@ -4,7 +4,7 @@ Claude Code plugin providing Obsidian vault integration with local RAG (Retrieva
 
 ## Architecture
 
-- **MCP Server** (`src/index.ts`): Exposes 14 tools via the Model Context Protocol over stdio. Also supports one-shot CLI mode for hook scripts.
+- **MCP Server** (`src/index.ts`): Exposes 16 tools via the Model Context Protocol over stdio. Also supports one-shot CLI mode for hook scripts.
 - **Embedder** (`src/rag/embedder.ts`): Local embedding via `@xenova/transformers` (all-MiniLM-L6-v2). Singleton pattern.
 - **Vector Store** (`src/rag/store.ts`): LanceDB-backed vector store with incremental indexing and md5-based change detection.
 
@@ -21,6 +21,8 @@ The build uses esbuild to bundle into `dist/index.js` (committed to the repo). N
 
 - **onnxruntime-node pinned to 1.14.0**: Required by `@xenova/transformers 2.17.x`. Do not upgrade.
 - **Native deps externalized**: The esbuild bundle excludes `@lancedb/lancedb`, `onnxruntime-node`, and `sharp` — they load from `node_modules` at runtime.
+- **sharp is required**: Transitive runtime dependency of `@xenova/transformers` (imported at top-level in `utils/image.js`). Must stay in `dependencies` since esbuild externalizes it.
+- **Dependency placement is intentional**: Bundled deps (MCP SDK, transformers, glob, gray-matter, md5) are in `devDependencies` because esbuild bakes them into `dist/index.js`. Externalized native deps are in `dependencies` because they load from `node_modules` at runtime.
 - **dist/ is committed**: The built artifact is checked in so the plugin works without a build step after clone + `npm install`.
 
 ## Data Paths
