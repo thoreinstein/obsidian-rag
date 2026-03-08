@@ -7,7 +7,7 @@
     "build": "esbuild src/index.ts --bundle --platform=node --target=node20 --outfile=dist/index.js --format=cjs --external:@lancedb/lancedb --external:onnxruntime-node --external:sharp --banner:js=\"var import_meta = { url: 'file://' + __filename };\" --define:import.meta=import_meta",
     "type-check": "tsc --noEmit",
     "start": "node dist/index.js",
-    "test": "echo \"No tests specified\" && exit 0"
+    "test": "vitest run"
   },
   "keywords": [
     "claude-code",
@@ -38,6 +38,7 @@
     "glob": "^13.0.1",
     "gray-matter": "^4.0.3",
     "md5": "^2.3.0",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18"
   }
 }
