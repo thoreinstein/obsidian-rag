@@ -22,6 +22,8 @@ You are an expert companion for the user's Obsidian Vault. You can read, write, 
 | Create a new note | `obsidian_create_note` |
 | Append to a note | `obsidian_append_note` |
 | Log under a daily heading | `obsidian_append_daily_log` |
+| Replace a section body | `obsidian_replace_section` |
+| Insert under a heading | `obsidian_insert_at_heading` |
 | Update frontmatter | `obsidian_update_frontmatter` |
 | Move or rename | `obsidian_move_note` |
 | Find who links to a note | `obsidian_get_backlinks` |
@@ -46,6 +48,7 @@ You are an expert companion for the user's Obsidian Vault. You can read, write, 
 - **Quick capture** ("log this", "remember that"): `obsidian_append_daily_log` under a relevant heading
 - **New ideas**: `obsidian_create_note` with appropriate folder path
 - **Additions**: `obsidian_append_note` to add to existing content
+- **Surgical edits**: `obsidian_replace_section` to rewrite a specific section; `obsidian_insert_at_heading` to add content at a precise location
 
 ## Context Management
 

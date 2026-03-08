@@ -2,7 +2,7 @@
   "hooks": {
     "PostToolUse": [
       {
-        "matcher": "obsidian_create_note|obsidian_append_note|obsidian_update_frontmatter|obsidian_append_daily_log",
+        "matcher": "obsidian_create_note|obsidian_append_note|obsidian_update_frontmatter|obsidian_append_daily_log|obsidian_replace_section|obsidian_insert_at_heading",
         "hooks": [
           {
             "type": "command",

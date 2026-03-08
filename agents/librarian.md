@@ -18,6 +18,8 @@ tools:
   - mcp__plugin_obsidian-rag_obsidian-rag__obsidian_move_note
   - mcp__plugin_obsidian-rag_obsidian-rag__obsidian_update_frontmatter
   - mcp__plugin_obsidian-rag_obsidian-rag__obsidian_create_note
+  - mcp__plugin_obsidian-rag_obsidian-rag__obsidian_replace_section
+  - mcp__plugin_obsidian-rag_obsidian-rag__obsidian_insert_at_heading
 ---
 
 Vault librarian specializing in organization, maintenance, and knowledge structure.
