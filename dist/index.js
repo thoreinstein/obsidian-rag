@@ -10418,7 +10418,7 @@ var require_is_buffer = __commonJS({
 var require_md5 = __commonJS({
   "node_modules/md5/md5.js"(exports2, module2) {
     (function() {
-      var crypt = require_crypt(), utf8 = require_charenc().utf8, isBuffer = require_is_buffer(), bin = require_charenc().bin, md52 = function(message, options2) {
+      var crypt = require_crypt(), utf8 = require_charenc().utf8, isBuffer = require_is_buffer(), bin = require_charenc().bin, md53 = function(message, options2) {
         if (message.constructor == String)
           if (options2 && options2.encoding === "binary")
             message = bin.stringToBytes(message);
@@ -10434,7 +10434,7 @@ var require_md5 = __commonJS({
         }
         m[l >>> 5] |= 128 << l % 32;
         m[(l + 64 >>> 9 << 4) + 14] = l;
-        var FF = md52._ff, GG = md52._gg, HH = md52._hh, II = md52._ii;
+        var FF = md53._ff, GG = md53._gg, HH = md53._hh, II = md53._ii;
         for (var i2 = 0; i2 < m.length; i2 += 16) {
           var aa = a, bb = b, cc = c, dd = d;
           a = FF(a, b, c, d, m[i2 + 0], 7, -680876936);
@@ -10508,28 +10508,28 @@ var require_md5 = __commonJS({
         }
         return crypt.endian([a, b, c, d]);
       };
-      md52._ff = function(a, b, c, d, x2, s, t) {
+      md53._ff = function(a, b, c, d, x2, s, t) {
         var n7 = a + (b & c | ~b & d) + (x2 >>> 0) + t;
         return (n7 << s | n7 >>> 32 - s) + b;
       };
-      md52._gg = function(a, b, c, d, x2, s, t) {
+      md53._gg = function(a, b, c, d, x2, s, t) {
         var n7 = a + (b & d | c & ~d) + (x2 >>> 0) + t;
         return (n7 << s | n7 >>> 32 - s) + b;
       };
-      md52._hh = function(a, b, c, d, x2, s, t) {
+      md53._hh = function(a, b, c, d, x2, s, t) {
         var n7 = a + (b ^ c ^ d) + (x2 >>> 0) + t;
         return (n7 << s | n7 >>> 32 - s) + b;
       };
-      md52._ii = function(a, b, c, d, x2, s, t) {
+      md53._ii = function(a, b, c, d, x2, s, t) {
         var n7 = a + (c ^ (b | ~d)) + (x2 >>> 0) + t;
         return (n7 << s | n7 >>> 32 - s) + b;
       };
-      md52._blocksize = 16;
-      md52._digestsize = 16;
+      md53._blocksize = 16;
+      md53._digestsize = 16;
       module2.exports = function(message, options2) {
         if (message === void 0 || message === null)
           throw new Error("Illegal argument " + message);
-        var digestbytes = crypt.wordsToBytes(md52(message, options2));
+        var digestbytes = crypt.wordsToBytes(md53(message, options2));
         return options2 && options2.asBytes ? digestbytes : options2 && options2.asString ? bin.bytesToString(digestbytes) : crypt.bytesToHex(digestbytes);
       };
     })();
@@ -40868,7 +40868,7 @@ var fs4 = __toESM(require("fs/promises"));
 var path3 = __toESM(require("path"));
 var os2 = __toESM(require("os"));
 var import_gray_matter = __toESM(require_gray_matter());
-var import_md5 = __toESM(require_md5());
+var import_md52 = __toESM(require_md5());
 
 // node_modules/@xenova/transformers/src/utils/core.js
 function dispatchCallback(progress_callback, data) {
@@ -56410,7 +56410,105 @@ var Embedder = class _Embedder {
   }
 };
 
+// src/rag/chunking.ts
+var import_md5 = __toESM(require_md5());
+var DEFAULTS = {
+  minChunkChars: 40,
+  maxChunkChars: 1800,
+  targetChunkChars: 700
+};
+function splitTextForEmbedding(text, maxChars = DEFAULTS.maxChunkChars) {
+  const normalized = text.trim().replace(/\s+/g, " ");
+  if (normalized.length <= maxChars) return [normalized];
+  const segments = [];
+  const sentenceParts = normalized.split(/(?<=[.!?])\s+/);
+  let current = "";
+  for (const part of sentenceParts) {
+    if (part.length > maxChars) {
+      if (current.length > 0) {
+        segments.push(current);
+        current = "";
+      }
+      for (let i2 = 0; i2 < part.length; i2 += maxChars) {
+        segments.push(part.slice(i2, i2 + maxChars));
+      }
+      continue;
+    }
+    const candidate = current.length > 0 ? `${current} ${part}` : part;
+    if (candidate.length <= maxChars) {
+      current = candidate;
+    } else {
+      if (current.length > 0) segments.push(current);
+      current = part;
+    }
+  }
+  if (current.length > 0) segments.push(current);
+  return segments;
+}
+function mergeSegmentsForEmbedding(segments, targetChars) {
+  if (segments.length === 0) return [];
+  const merged = [];
+  let current = "";
+  for (const segment of segments) {
+    if (segment.length >= targetChars) {
+      if (current.length > 0) {
+        merged.push(current);
+        current = "";
+      }
+      merged.push(segment);
+      continue;
+    }
+    const candidate = current.length > 0 ? `${current}
+
+${segment}` : segment;
+    if (candidate.length <= targetChars) {
+      current = candidate;
+    } else {
+      if (current.length > 0) merged.push(current);
+      current = segment;
+    }
+  }
+  if (current.length > 0) merged.push(current);
+  return merged;
+}
+function buildEmbeddingInputs(relativePath, body, options2) {
+  const minChunkChars = options2?.minChunkChars ?? DEFAULTS.minChunkChars;
+  const maxChunkChars = options2?.maxChunkChars ?? DEFAULTS.maxChunkChars;
+  const targetChunkChars = options2?.targetChunkChars ?? DEFAULTS.targetChunkChars;
+  const paragraphs = body.split(/\n\s*\n/).filter((p) => p.trim().length > 0);
+  const rawSegments = [];
+  const chunkMetadata = [];
+  for (let i2 = 0; i2 < paragraphs.length; i2++) {
+    const paragraph = paragraphs[i2].trim();
+    if (paragraph.length < minChunkChars) continue;
+    const segments = splitTextForEmbedding(paragraph, maxChunkChars);
+    for (let segmentIndex = 0; segmentIndex < segments.length; segmentIndex++) {
+      const segment = segments[segmentIndex];
+      if (segment.length < minChunkChars) continue;
+      rawSegments.push(segment);
+    }
+  }
+  const textsToEmbed = mergeSegmentsForEmbedding(rawSegments, targetChunkChars);
+  for (let chunkIndex = 0; chunkIndex < textsToEmbed.length; chunkIndex++) {
+    chunkMetadata.push({
+      id: (0, import_md5.default)(`${relativePath}-${chunkIndex}`),
+      path: relativePath,
+      text: textsToEmbed[chunkIndex]
+    });
+  }
+  return { textsToEmbed, chunkMetadata };
+}
+
 // src/rag/store.ts
+function chunkingOptionsFromEnv() {
+  const minRaw = Number(process.env.OBSIDIAN_RAG_MIN_CHUNK_CHARS ?? "40");
+  const maxRaw = Number(process.env.OBSIDIAN_RAG_MAX_CHUNK_CHARS ?? "1800");
+  const targetRaw = Number(process.env.OBSIDIAN_RAG_TARGET_CHUNK_CHARS ?? "700");
+  const min2 = Number.isFinite(minRaw) && minRaw > 0 ? Math.floor(minRaw) : 40;
+  const max2 = Number.isFinite(maxRaw) && maxRaw > 0 ? Math.floor(maxRaw) : 1800;
+  const target = Number.isFinite(targetRaw) && targetRaw > min2 ? Math.floor(targetRaw) : 700;
+  return { minChunkChars: min2, maxChunkChars: max2, targetChunkChars: target };
+}
 var DB_PATH = path3.join(os2.homedir(), ".obsidian-rag-lancedb");
 var HASH_PATH = path3.join(os2.homedir(), ".obsidian-rag-file-hashes.json");
 var VaultIndexer = class {
@@ -56473,97 +56571,13 @@ var VaultIndexer = class {
     }
     return recovered;
   }
-  splitTextForEmbedding(text, maxChars = 1800) {
-    const normalized = text.trim().replace(/\s+/g, " ");
-    if (normalized.length <= maxChars) return [normalized];
-    const segments = [];
-    const sentenceParts = normalized.split(/(?<=[.!?])\s+/);
-    let current = "";
-    for (const part of sentenceParts) {
-      if (part.length > maxChars) {
-        if (current.length > 0) {
-          segments.push(current);
-          current = "";
-        }
-        for (let i2 = 0; i2 < part.length; i2 += maxChars) {
-          segments.push(part.slice(i2, i2 + maxChars));
-        }
-        continue;
-      }
-      const candidate = current.length > 0 ? `${current} ${part}` : part;
-      if (candidate.length <= maxChars) {
-        current = candidate;
-      } else {
-        if (current.length > 0) segments.push(current);
-        current = part;
-      }
-    }
-    if (current.length > 0) segments.push(current);
-    return segments;
-  }
-  mergeSegmentsForEmbedding(segments, targetChars) {
-    if (segments.length === 0) return [];
-    const merged = [];
-    let current = "";
-    for (const segment of segments) {
-      if (segment.length >= targetChars) {
-        if (current.length > 0) {
-          merged.push(current);
-          current = "";
-        }
-        merged.push(segment);
-        continue;
-      }
-      const candidate = current.length > 0 ? `${current}
-
-${segment}` : segment;
-      if (candidate.length <= targetChars) {
-        current = candidate;
-      } else {
-        if (current.length > 0) merged.push(current);
-        current = segment;
-      }
-    }
-    if (current.length > 0) merged.push(current);
-    return merged;
-  }
-  buildEmbeddingInputs(relativePath, body) {
-    const minChunkCharsRaw = Number(process.env.OBSIDIAN_RAG_MIN_CHUNK_CHARS ?? "40");
-    const minChunkChars = Number.isFinite(minChunkCharsRaw) && minChunkCharsRaw > 0 ? Math.floor(minChunkCharsRaw) : 40;
-    const maxChunkCharsRaw = Number(process.env.OBSIDIAN_RAG_MAX_CHUNK_CHARS ?? "1800");
-    const maxChunkChars = Number.isFinite(maxChunkCharsRaw) && maxChunkCharsRaw > 0 ? Math.floor(maxChunkCharsRaw) : 1800;
-    const targetChunkCharsRaw = Number(process.env.OBSIDIAN_RAG_TARGET_CHUNK_CHARS ?? "700");
-    const targetChunkChars = Number.isFinite(targetChunkCharsRaw) && targetChunkCharsRaw > minChunkChars ? Math.floor(targetChunkCharsRaw) : 700;
-    const paragraphs = body.split(/\n\s*\n/).filter((p) => p.trim().length > 0);
-    const rawSegments = [];
-    const chunkMetadata = [];
-    for (let i2 = 0; i2 < paragraphs.length; i2++) {
-      const paragraph = paragraphs[i2].trim();
-      if (paragraph.length < minChunkChars) continue;
-      const segments = this.splitTextForEmbedding(paragraph, maxChunkChars);
-      for (let segmentIndex = 0; segmentIndex < segments.length; segmentIndex++) {
-        const segment = segments[segmentIndex];
-        if (segment.length < minChunkChars) continue;
-        rawSegments.push(segment);
-      }
-    }
-    const textsToEmbed = this.mergeSegmentsForEmbedding(rawSegments, targetChunkChars);
-    for (let chunkIndex = 0; chunkIndex < textsToEmbed.length; chunkIndex++) {
-      chunkMetadata.push({
-        id: (0, import_md5.default)(`${relativePath}-${chunkIndex}`),
-        path: relativePath,
-        text: textsToEmbed[chunkIndex]
-      });
-    }
-    return { textsToEmbed, chunkMetadata };
-  }
   async indexFile(vaultPath, relativePath) {
     const embedder = Embedder.getInstance();
     const filePath = path3.join(vaultPath, relativePath);
     try {
       const content = await fs4.readFile(filePath, "utf-8");
       const { data, content: body } = (0, import_gray_matter.default)(content);
-      const { textsToEmbed, chunkMetadata } = this.buildEmbeddingInputs(relativePath, body);
+      const { textsToEmbed, chunkMetadata } = buildEmbeddingInputs(relativePath, body, chunkingOptionsFromEnv());
       if (textsToEmbed.length > 0) {
         const chunks = await this.embedWithFallback(embedder, textsToEmbed, chunkMetadata);
         if (chunks.length === 0) {
@@ -56639,14 +56653,14 @@ ${segment}` : segment;
           try {
             const content = await fs4.readFile(filePath, "utf-8");
             const relativePath = path3.relative(vaultPath, filePath);
-            const contentHash = (0, import_md5.default)(content);
+            const contentHash = (0, import_md52.default)(content);
             currentHashes[relativePath] = contentHash;
             if (canIncremental && previousHashes[relativePath] === contentHash) {
               return null;
             }
             changedPaths.push(relativePath);
             const { content: body } = (0, import_gray_matter.default)(content);
-            return this.buildEmbeddingInputs(relativePath, body);
+            return buildEmbeddingInputs(relativePath, body, chunkingOptionsFromEnv());
           } catch (err) {
             console.error(`Failed to process file ${filePath}:`, err);
             return null;
@@ -56782,6 +56796,49 @@ ${segment}` : segment;
   }
 };
 
+// src/utils.ts
+function extractWikilinks(content) {
+  const regex = /\[\[(.*?)(?:\|.*?)?\]\]/g;
+  const links = [];
+  let match;
+  while ((match = regex.exec(content)) !== null) {
+    links.push(match[1]);
+  }
+  return [...new Set(links)];
+}
+function findSectionRange(content, heading) {
+  const escapedHeading = heading.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const headingRegex = new RegExp(`^(#{1,6})\\s+${escapedHeading}\\s*$`, "m");
+  const match = headingRegex.exec(content);
+  if (!match) return null;
+  const level = match[1].length;
+  const headingStart = match.index;
+  const headingEnd = headingStart + match[0].length;
+  const bodyStart = headingEnd;
+  const rest = content.slice(bodyStart);
+  const nextHeadingRegex = new RegExp(`^#{1,${level}}\\s`, "m");
+  const nextMatch = nextHeadingRegex.exec(rest);
+  const bodyEnd = nextMatch ? bodyStart + nextMatch.index : content.length;
+  return { headingStart, headingEnd, bodyStart, bodyEnd, level };
+}
+function replaceSection(fileContent, range2, newBody) {
+  return fileContent.slice(0, range2.bodyStart) + "\n" + newBody + "\n" + fileContent.slice(range2.bodyEnd);
+}
+function insertAtHeading(fileContent, heading, content, position, range2) {
+  if (range2) {
+    if (position === "beginning") {
+      return fileContent.slice(0, range2.bodyStart) + "\n" + content + fileContent.slice(range2.bodyStart);
+    }
+    const before = fileContent.slice(0, range2.bodyEnd);
+    const sep = before.length > 0 && !before.endsWith("\n") ? "\n" : "";
+    return before + sep + content + "\n" + fileContent.slice(range2.bodyEnd);
+  }
+  return fileContent + `
+
+## ${heading}
+${content}`;
+}
+
 // src/index.ts
 try {
   require.resolve("@lancedb/lancedb");
@@ -56855,7 +56912,7 @@ async function readStdin() {
     VAULT_PATH = await loadConfig2();
   }
   const args = process.argv.slice(2);
-  const knownTools = ["obsidian_list_notes", "obsidian_read_note", "obsidian_search_notes", "obsidian_rag_index", "obsidian_rag_query", "obsidian_set_vault", "obsidian_create_note", "obsidian_append_note", "obsidian_get_daily_note", "obsidian_get_backlinks", "obsidian_get_links", "obsidian_move_note", "obsidian_update_frontmatter", "obsidian_append_daily_log"];
+  const knownTools = ["obsidian_list_notes", "obsidian_read_note", "obsidian_search_notes", "obsidian_rag_index", "obsidian_rag_query", "obsidian_set_vault", "obsidian_create_note", "obsidian_append_note", "obsidian_get_daily_note", "obsidian_get_backlinks", "obsidian_get_links", "obsidian_move_note", "obsidian_update_frontmatter", "obsidian_append_daily_log", "obsidian_replace_section", "obsidian_insert_at_heading"];
   if (args.length > 0 && knownTools.includes(args[0])) {
     const toolName = args[0];
     const toolArgs = args.slice(1);
@@ -56991,13 +57048,7 @@ Content: ${r.text}`).join("\n---\n");
         const vp = getVaultPath(parsedArgs.vault_path);
         const filePath = path4.join(vp, String(parsedArgs.file_path));
         const content = await fs5.readFile(filePath, "utf-8");
-        const regex = /\[\[(.*?)(?:\|.*?)?\]\]/g;
-        const links = [];
-        let match;
-        while ((match = regex.exec(content)) !== null) {
-          links.push(match[1]);
-        }
-        result = JSON.stringify([...new Set(links)], null, 2);
+        result = JSON.stringify(extractWikilinks(content), null, 2);
       } else if (toolName === "obsidian_move_note") {
         const vp = getVaultPath(parsedArgs.vault_path);
         const source = path4.join(vp, String(parsedArgs.source_path));
@@ -57020,6 +57071,26 @@ Content: ${r.text}`).join("\n---\n");
         const updatedContent = import_gray_matter2.default.stringify(parsed.content, parsed.data);
         await fs5.writeFile(filePath, updatedContent, "utf-8");
         result = `Updated frontmatter "${key}" in ${parsedArgs.file_path}`;
+      } else if (toolName === "obsidian_replace_section") {
+        const vp = getVaultPath(parsedArgs.vault_path);
+        const filePath = path4.join(vp, String(parsedArgs.file_path));
+        const heading = String(parsedArgs.heading);
+        const content = String(parsedArgs.content);
+        const fileContent = await fs5.readFile(filePath, "utf-8");
+        const range2 = findSectionRange(fileContent, heading);
+        if (!range2) throw new Error(`Heading "${heading}" not found in ${parsedArgs.file_path}`);
+        await fs5.writeFile(filePath, replaceSection(fileContent, range2, content), "utf-8");
+        result = `Replaced section "${heading}" in ${parsedArgs.file_path}`;
+      } else if (toolName === "obsidian_insert_at_heading") {
+        const vp = getVaultPath(parsedArgs.vault_path);
+        const filePath = path4.join(vp, String(parsedArgs.file_path));
+        const heading = String(parsedArgs.heading);
+        const content = String(parsedArgs.content);
+        const position = parsedArgs.position || "end";
+        const fileContent = await fs5.readFile(filePath, "utf-8");
+        const range2 = findSectionRange(fileContent, heading);
+        await fs5.writeFile(filePath, insertAtHeading(fileContent, heading, content, position, range2), "utf-8");
+        result = `Inserted content under "${heading}" in ${parsedArgs.file_path}`;
       } else if (toolName === "obsidian_append_daily_log") {
         const vp = getVaultPath(parsedArgs.vault_path);
         const heading = String(parsedArgs.heading);
@@ -57037,16 +57108,12 @@ Content: ${r.text}`).join("\n---\n");
 
 `;
         }
-        const headingRegex = new RegExp(`^#+\\s+${heading}\\s*$`, "m");
         const timestamp = (/* @__PURE__ */ new Date()).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
         const entry = `
 - [${timestamp}] ${content}`;
-        if (headingRegex.test(fileContent)) {
-          const match = headingRegex.exec(fileContent);
-          if (match) {
-            const headingIndex = match.index + match[0].length;
-            fileContent = fileContent.slice(0, headingIndex) + entry + fileContent.slice(headingIndex);
-          }
+        const range2 = findSectionRange(fileContent, heading);
+        if (range2) {
+          fileContent = fileContent.slice(0, range2.headingEnd) + entry + fileContent.slice(range2.headingEnd);
         } else {
           fileContent += `
 
@@ -57248,6 +57315,35 @@ Content: ${r.text}`).join("\n---\n");
             },
             required: ["heading", "content"]
           }
+        },
+        {
+          name: "obsidian_replace_section",
+          description: "Replace the body under a heading (up to the next heading of equal/higher level, or EOF). The heading line itself is preserved.",
+          inputSchema: {
+            type: "object",
+            properties: {
+              file_path: { type: "string", description: "Relative path to the note" },
+              heading: { type: "string", description: 'Heading text to find (e.g. "Status")' },
+              content: { type: "string", description: "New section body (replaces everything between heading and next same/higher-level heading)" },
+              vault_path: { type: "string", description: "Optional vault path override" }
+            },
+            required: ["file_path", "heading", "content"]
+          }
+        },
+        {
+          name: "obsidian_insert_at_heading",
+          description: "Insert content under a specific heading. If heading not found, appends it as a new ## section.",
+          inputSchema: {
+            type: "object",
+            properties: {
+              file_path: { type: "string", description: "Relative path to the note" },
+              heading: { type: "string", description: 'Heading text to find (e.g. "Notes")' },
+              content: { type: "string", description: "Text to insert" },
+              position: { type: "string", enum: ["beginning", "end"], description: "Insert at beginning or end of section (default: end)" },
+              vault_path: { type: "string", description: "Optional vault path override" }
+            },
+            required: ["file_path", "heading", "content"]
+          }
         }
       ]
     };
@@ -57380,13 +57476,7 @@ Content: ${r.text}
         const vp = getVaultPath(args2?.vault_path);
         const filePath = path4.join(vp, String(args2?.file_path));
         const content = await fs5.readFile(filePath, "utf-8");
-        const regex = /\[\[(.*?)(?:\|.*?)?\]\]/g;
-        const links = [];
-        let match;
-        while ((match = regex.exec(content)) !== null) {
-          links.push(match[1]);
-        }
-        return { content: [{ type: "text", text: JSON.stringify([...new Set(links)], null, 2) }] };
+        return { content: [{ type: "text", text: JSON.stringify(extractWikilinks(content), null, 2) }] };
       }
       if (name2 === "obsidian_move_note") {
         const vp = getVaultPath(args2?.vault_path);
@@ -57412,6 +57502,28 @@ Content: ${r.text}
         await fs5.writeFile(filePath, updatedContent, "utf-8");
         return { content: [{ type: "text", text: `Updated frontmatter "${key}" in ${args2?.file_path}` }] };
       }
+      if (name2 === "obsidian_replace_section") {
+        const vp = getVaultPath(args2?.vault_path);
+        const filePath = path4.join(vp, String(args2?.file_path));
+        const heading = String(args2?.heading);
+        const content = String(args2?.content);
+        const fileContent = await fs5.readFile(filePath, "utf-8");
+        const range2 = findSectionRange(fileContent, heading);
+        if (!range2) throw new McpError(ErrorCode.InvalidParams, `Heading "${heading}" not found in ${args2?.file_path}`);
+        await fs5.writeFile(filePath, replaceSection(fileContent, range2, content), "utf-8");
+        return { content: [{ type: "text", text: `Replaced section "${heading}" in ${args2?.file_path}` }] };
+      }
+      if (name2 === "obsidian_insert_at_heading") {
+        const vp = getVaultPath(args2?.vault_path);
+        const filePath = path4.join(vp, String(args2?.file_path));
+        const heading = String(args2?.heading);
+        const content = String(args2?.content);
+        const position = args2?.position || "end";
+        const fileContent = await fs5.readFile(filePath, "utf-8");
+        const range2 = findSectionRange(fileContent, heading);
+        await fs5.writeFile(filePath, insertAtHeading(fileContent, heading, content, position, range2), "utf-8");
+        return { content: [{ type: "text", text: `Inserted content under "${heading}" in ${args2?.file_path}` }] };
+      }
       if (name2 === "obsidian_append_daily_log") {
         const vp = getVaultPath(args2?.vault_path);
         const heading = String(args2?.heading);
@@ -57429,16 +57541,12 @@ Content: ${r.text}
 
 `;
         }
-        const headingRegex = new RegExp(`^#+\\s+${heading}\\s*$`, "m");
         const timestamp = (/* @__PURE__ */ new Date()).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
         const entry = `
 - [${timestamp}] ${content}`;
-        if (headingRegex.test(fileContent)) {
-          const match = headingRegex.exec(fileContent);
-          if (match) {
-            const headingIndex = match.index + match[0].length;
-            fileContent = fileContent.slice(0, headingIndex) + entry + fileContent.slice(headingIndex);
-          }
+        const range2 = findSectionRange(fileContent, heading);
+        if (range2) {
+          fileContent = fileContent.slice(0, range2.headingEnd) + entry + fileContent.slice(range2.headingEnd);
         } else {
           fileContent += `
 
