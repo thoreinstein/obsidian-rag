@@ -104,7 +104,10 @@ type FrontmatterUpdate =
 export function applyFrontmatterUpdate(fileContent: string, update: FrontmatterUpdate): string {
   const parsed = matter(fileContent);
   if (update.updates) {
-    Object.assign(parsed.data, update.updates);
+    for (const [k, v] of Object.entries(update.updates)) {
+      if (k === '__proto__' || k === 'constructor' || k === 'prototype') continue;
+      parsed.data[k] = v;
+    }
   } else {
     let value: unknown = update.value;
     try { value = JSON.parse(String(update.value)); } catch { /* use as string */ }
