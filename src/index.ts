@@ -362,11 +362,12 @@ async function readStdin(): Promise<string> {
             const parsed = matter(content);
             const missing = matchingRule.required.filter((field: string) => !(field in parsed.data));
             if (missing.length > 0) {
-                console.warn(
-                    `[obsidian-rag] Warning: "${filePath}" is missing frontmatter fields: ${missing.join(', ')}`
+                console.error(
+                    `[obsidian-rag] Blocked: "${filePath}" is missing required frontmatter fields: ${missing.join(', ')}`
                 );
+                process.exit(2);
             }
-            process.exit(0); // always non-blocking
+            process.exit(0);
         } else {
             console.error(`Unknown tool: ${toolName}`);
             process.exit(1);

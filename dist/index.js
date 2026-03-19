@@ -57220,9 +57220,10 @@ Content: ${r.text}`).join("\n---\n");
         const parsed = (0, import_gray_matter3.default)(content);
         const missing = matchingRule.required.filter((field) => !(field in parsed.data));
         if (missing.length > 0) {
-          console.warn(
-            `[obsidian-rag] Warning: "${filePath}" is missing frontmatter fields: ${missing.join(", ")}`
+          console.error(
+            `[obsidian-rag] Blocked: "${filePath}" is missing required frontmatter fields: ${missing.join(", ")}`
           );
+          process.exit(2);
         }
         process.exit(0);
       } else {
