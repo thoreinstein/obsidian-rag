@@ -3224,8 +3224,8 @@ var require_utils = __commonJS({
       }
       return ind;
     }
-    function removeDotSegments(path5) {
-      let input = path5;
+    function removeDotSegments(path6) {
+      let input = path6;
       const output = [];
       let nextSlash = -1;
       let len = 0;
@@ -3424,8 +3424,8 @@ var require_schemes = __commonJS({
         wsComponent.secure = void 0;
       }
       if (wsComponent.resourceName) {
-        const [path5, query] = wsComponent.resourceName.split("?");
-        wsComponent.path = path5 && path5 !== "/" ? path5 : void 0;
+        const [path6, query] = wsComponent.resourceName.split("?");
+        wsComponent.path = path6 && path6 !== "/" ? path6 : void 0;
         wsComponent.query = query;
         wsComponent.resourceName = void 0;
       }
@@ -10071,10 +10071,10 @@ var require_stringify = __commonJS({
       data = Object.assign({}, file2.data, data);
       const open = opts.delimiters[0];
       const close = opts.delimiters[1];
-      const matter3 = engine.stringify(data, options2).trim();
+      const matter4 = engine.stringify(data, options2).trim();
       let buf = "";
-      if (matter3 !== "{}") {
-        buf = newline(open) + newline(matter3) + newline(close);
+      if (matter4 !== "{}") {
+        buf = newline(open) + newline(matter4) + newline(close);
       }
       if (typeof file2.excerpt === "string" && file2.excerpt !== "") {
         if (str2.indexOf(file2.excerpt.trim()) === -1) {
@@ -10180,19 +10180,19 @@ var require_gray_matter = __commonJS({
     var toFile = require_to_file();
     var parse5 = require_parse();
     var utils = require_utils2();
-    function matter3(input, options2) {
+    function matter4(input, options2) {
       if (input === "") {
         return { data: {}, content: input, excerpt: "", orig: input };
       }
       let file2 = toFile(input);
-      const cached2 = matter3.cache[file2.content];
+      const cached2 = matter4.cache[file2.content];
       if (!options2) {
         if (cached2) {
           file2 = Object.assign({}, cached2);
           file2.orig = cached2.orig;
           return file2;
         }
-        matter3.cache[file2.content] = file2;
+        matter4.cache[file2.content] = file2;
       }
       return parseMatter(file2, options2);
     }
@@ -10214,7 +10214,7 @@ var require_gray_matter = __commonJS({
       }
       str2 = str2.slice(openLen);
       const len = str2.length;
-      const language = matter3.language(str2, opts);
+      const language = matter4.language(str2, opts);
       if (language.name) {
         file2.language = language.name;
         str2 = str2.slice(language.raw.length);
@@ -10249,24 +10249,24 @@ var require_gray_matter = __commonJS({
       }
       return file2;
     }
-    matter3.engines = engines2;
-    matter3.stringify = function(file2, data, options2) {
-      if (typeof file2 === "string") file2 = matter3(file2, options2);
+    matter4.engines = engines2;
+    matter4.stringify = function(file2, data, options2) {
+      if (typeof file2 === "string") file2 = matter4(file2, options2);
       return stringify(file2, data, options2);
     };
-    matter3.read = function(filepath, options2) {
+    matter4.read = function(filepath, options2) {
       const str2 = fs6.readFileSync(filepath, "utf8");
-      const file2 = matter3(str2, options2);
+      const file2 = matter4(str2, options2);
       file2.path = filepath;
       return file2;
     };
-    matter3.test = function(str2, options2) {
+    matter4.test = function(str2, options2) {
       return utils.startsWith(str2, defaults(options2).delimiters[0]);
     };
-    matter3.language = function(str2, options2) {
+    matter4.language = function(str2, options2) {
       const opts = defaults(options2);
       const open = opts.delimiters[0];
-      if (matter3.test(str2)) {
+      if (matter4.test(str2)) {
         str2 = str2.slice(open.length);
       }
       const language = str2.slice(0, str2.search(/\r?\n/));
@@ -10275,11 +10275,11 @@ var require_gray_matter = __commonJS({
         name: language ? language.trim() : ""
       };
     };
-    matter3.cache = {};
-    matter3.clearCache = function() {
-      matter3.cache = {};
+    matter4.cache = {};
+    matter4.clearCache = function() {
+      matter4.cache = {};
     };
-    module2.exports = matter3;
+    module2.exports = matter4;
   }
 });
 
@@ -24220,8 +24220,8 @@ function getErrorMap() {
 
 // node_modules/zod/v3/helpers/parseUtil.js
 var makeIssue = (params) => {
-  const { data, path: path5, errorMaps, issueData } = params;
-  const fullPath = [...path5, ...issueData.path || []];
+  const { data, path: path6, errorMaps, issueData } = params;
+  const fullPath = [...path6, ...issueData.path || []];
   const fullIssue = {
     ...issueData,
     path: fullPath
@@ -24336,11 +24336,11 @@ var errorUtil;
 
 // node_modules/zod/v3/types.js
 var ParseInputLazyPath = class {
-  constructor(parent, value, path5, key) {
+  constructor(parent, value, path6, key) {
     this._cachedPath = [];
     this.parent = parent;
     this.data = value;
-    this._path = path5;
+    this._path = path6;
     this._key = key;
   }
   get path() {
@@ -27984,10 +27984,10 @@ function mergeDefs(...defs) {
 function cloneDef(schema) {
   return mergeDefs(schema._zod.def);
 }
-function getElementAtPath(obj, path5) {
-  if (!path5)
+function getElementAtPath(obj, path6) {
+  if (!path6)
     return obj;
-  return path5.reduce((acc, key) => acc?.[key], obj);
+  return path6.reduce((acc, key) => acc?.[key], obj);
 }
 function promiseAllObject(promisesObj) {
   const keys = Object.keys(promisesObj);
@@ -28370,11 +28370,11 @@ function aborted(x2, startIndex = 0) {
   }
   return false;
 }
-function prefixIssues(path5, issues) {
+function prefixIssues(path6, issues) {
   return issues.map((iss) => {
     var _a2;
     (_a2 = iss).path ?? (_a2.path = []);
-    iss.path.unshift(path5);
+    iss.path.unshift(path6);
     return iss;
   });
 }
@@ -37872,7 +37872,7 @@ var StdioServerTransport = class {
 
 // src/index.ts
 var fs5 = __toESM(require("fs/promises"));
-var path4 = __toESM(require("path"));
+var path5 = __toESM(require("path"));
 var os3 = __toESM(require("os"));
 
 // node_modules/glob/dist/esm/index.min.js
@@ -40860,7 +40860,7 @@ var Ze = Object.assign(Je, { glob: Je, globSync: ts, sync: Ui, globStream: Qe, s
 Ze.glob = Ze;
 
 // src/index.ts
-var import_gray_matter2 = __toESM(require_gray_matter());
+var import_gray_matter3 = __toESM(require_gray_matter());
 
 // src/rag/store.ts
 var lancedb = __toESM(require("@lancedb/lancedb"));
@@ -41181,8 +41181,8 @@ var FileCache = class {
    * Instantiate a `FileCache` object.
    * @param {string} path 
    */
-  constructor(path5) {
-    this.path = path5;
+  constructor(path6) {
+    this.path = path6;
   }
   /**
    * Checks whether the given request is in the cache.
@@ -52762,25 +52762,25 @@ var RawImage = class _RawImage {
    * Save the image to the given path.
    * @param {string} path The path to save the image to.
    */
-  async save(path5) {
+  async save(path6) {
     if (BROWSER_ENV) {
       if (WEBWORKER_ENV) {
         throw new Error("Unable to save an image from a Web Worker.");
       }
-      const extension = path5.split(".").pop().toLowerCase();
+      const extension = path6.split(".").pop().toLowerCase();
       const mime = CONTENT_TYPE_MAP.get(extension) ?? "image/png";
       const blob = await this.toBlob(mime);
       const dataURL = URL.createObjectURL(blob);
       const downloadLink = document.createElement("a");
       downloadLink.href = dataURL;
-      downloadLink.download = path5;
+      downloadLink.download = path6;
       downloadLink.click();
       downloadLink.remove();
     } else if (!env.useFS) {
       throw new Error("Unable to save the image because filesystem is disabled in this environment.");
     } else {
       const img = this.toSharp();
-      return await img.toFile(path5);
+      return await img.toFile(path6);
     }
   }
   toSharp() {
@@ -56797,6 +56797,8 @@ var VaultIndexer = class {
 };
 
 // src/utils.ts
+var path4 = __toESM(require("path"));
+var import_gray_matter2 = __toESM(require_gray_matter());
 function extractWikilinks(content) {
   const regex = /\[\[(.*?)(?:\|.*?)?\]\]/g;
   const links = [];
@@ -56838,6 +56840,35 @@ function insertAtHeading(fileContent, heading, content, position, range2) {
 ## ${heading}
 ${content}`;
 }
+function listNotesPattern(subfolder) {
+  return subfolder ? path4.join(subfolder, "**", "*.md") : "**/*.md";
+}
+function replaceInNote(content, oldText, newText) {
+  const idx = content.indexOf(oldText);
+  if (idx === -1) throw new Error(`Text not found: "${oldText}"`);
+  return content.slice(0, idx) + newText + content.slice(idx + oldText.length);
+}
+function stripHeadingFromLink(link) {
+  const idx = link.indexOf("#");
+  return idx === -1 ? link : link.slice(0, idx);
+}
+function applyFrontmatterUpdate(fileContent, update) {
+  const parsed = (0, import_gray_matter2.default)(fileContent);
+  if (update.updates) {
+    for (const [k2, v2] of Object.entries(update.updates)) {
+      if (k2 === "__proto__" || k2 === "constructor" || k2 === "prototype") continue;
+      parsed.data[k2] = v2;
+    }
+  } else {
+    let value = update.value;
+    try {
+      value = JSON.parse(String(update.value));
+    } catch {
+    }
+    parsed.data[update.key] = value;
+  }
+  return import_gray_matter2.default.stringify(parsed.content, parsed.data);
+}
 
 // src/index.ts
 try {
@@ -56864,7 +56895,7 @@ try {
 }
 var VAULT_PATH = process.env.OBSIDIAN_VAULT_PATH || null;
 var indexer = new VaultIndexer();
-var CONFIG_PATH = path4.join(os3.homedir(), ".obsidian-rag.config.json");
+var CONFIG_PATH = path5.join(os3.homedir(), ".obsidian-rag.config.json");
 async function saveConfig(vaultPath) {
   try {
     await fs5.writeFile(CONFIG_PATH, JSON.stringify({ vault_path: vaultPath }), "utf-8");
@@ -56912,7 +56943,7 @@ async function readStdin() {
     VAULT_PATH = await loadConfig2();
   }
   const args = process.argv.slice(2);
-  const knownTools = ["obsidian_list_notes", "obsidian_read_note", "obsidian_search_notes", "obsidian_rag_index", "obsidian_rag_query", "obsidian_set_vault", "obsidian_create_note", "obsidian_append_note", "obsidian_get_daily_note", "obsidian_get_backlinks", "obsidian_get_links", "obsidian_move_note", "obsidian_update_frontmatter", "obsidian_append_daily_log", "obsidian_replace_section", "obsidian_insert_at_heading"];
+  const knownTools = ["obsidian_list_notes", "obsidian_read_note", "obsidian_search_notes", "obsidian_rag_index", "obsidian_rag_query", "obsidian_set_vault", "obsidian_create_note", "obsidian_append_note", "obsidian_get_daily_note", "obsidian_get_backlinks", "obsidian_get_links", "obsidian_move_note", "obsidian_update_frontmatter", "obsidian_append_daily_log", "obsidian_replace_section", "obsidian_insert_at_heading", "obsidian_replace_in_note", "obsidian_get_broken_links", "validate_frontmatter"];
   if (args.length > 0 && knownTools.includes(args[0])) {
     const toolName = args[0];
     const toolArgs = args.slice(1);
@@ -56932,38 +56963,37 @@ async function readStdin() {
       let result;
       if (toolName === "obsidian_list_notes") {
         const vp = getVaultPath(parsedArgs.vault_path);
-        const sub = parsedArgs.subfolder ? String(parsedArgs.subfolder) : "**";
-        const pattern = path4.join(sub, "*.md");
+        const pattern = listNotesPattern(parsedArgs.subfolder ? String(parsedArgs.subfolder) : void 0);
         const files = await Ze(pattern, { cwd: vp });
         result = JSON.stringify(files.slice(0, 100), null, 2) + (files.length > 100 ? `
 ...and ${files.length - 100} more.` : "");
       } else if (toolName === "obsidian_read_note") {
         const vp = getVaultPath(parsedArgs.vault_path);
-        const filePath = path4.join(vp, String(parsedArgs.file_path));
+        const filePath = path5.join(vp, String(parsedArgs.file_path));
         result = await fs5.readFile(filePath, "utf-8");
       } else if (toolName === "obsidian_create_note") {
         const vp = getVaultPath(parsedArgs.vault_path);
-        const filePath = path4.join(vp, String(parsedArgs.file_path));
+        const filePath = path5.join(vp, String(parsedArgs.file_path));
         const content = String(parsedArgs.content || "");
-        await fs5.mkdir(path4.dirname(filePath), { recursive: true });
+        await fs5.mkdir(path5.dirname(filePath), { recursive: true });
         await fs5.writeFile(filePath, content, "utf-8");
         result = `Created note: ${parsedArgs.file_path}`;
       } else if (toolName === "obsidian_append_note") {
         const vp = getVaultPath(parsedArgs.vault_path);
-        const filePath = path4.join(vp, String(parsedArgs.file_path));
+        const filePath = path5.join(vp, String(parsedArgs.file_path));
         const content = String(parsedArgs.content || "");
         await fs5.appendFile(filePath, "\n" + content, "utf-8");
         result = `Appended to note: ${parsedArgs.file_path}`;
       } else if (toolName === "obsidian_get_daily_note") {
         const vp = getVaultPath(parsedArgs.vault_path);
         const dateStr = (/* @__PURE__ */ new Date()).toISOString().split("T")[0];
-        const dailyFolder = await fs5.stat(path4.join(vp, "Daily Notes")).catch(() => null) ? "Daily Notes" : "";
+        const dailyFolder = await fs5.stat(path5.join(vp, "Daily Notes")).catch(() => null) ? "Daily Notes" : "";
         const fileName = `${dateStr}.md`;
-        const filePath = path4.join(vp, dailyFolder, fileName);
+        const filePath = path5.join(vp, dailyFolder, fileName);
         try {
           result = await fs5.readFile(filePath, "utf-8");
         } catch (e) {
-          await fs5.mkdir(path4.dirname(filePath), { recursive: true });
+          await fs5.mkdir(path5.dirname(filePath), { recursive: true });
           const content = `# ${dateStr}
 
 `;
@@ -56981,7 +57011,7 @@ async function readStdin() {
             continue;
           }
           try {
-            const c = await fs5.readFile(path4.join(vp, f), "utf-8");
+            const c = await fs5.readFile(path5.join(vp, f), "utf-8");
             if (c.toLowerCase().includes(query)) matches.push(f);
           } catch (e) {
           }
@@ -57030,7 +57060,7 @@ Content: ${r.text}`).join("\n---\n");
           const batch = files.slice(i2, i2 + batchSize);
           await Promise.all(batch.map(async (f) => {
             try {
-              const content = await fs5.readFile(path4.join(vp, f), "utf-8");
+              const content = await fs5.readFile(path5.join(vp, f), "utf-8");
               if (linkRegex.test(content)) {
                 backlinks.push(f);
               }
@@ -57046,34 +57076,32 @@ Content: ${r.text}`).join("\n---\n");
         }
       } else if (toolName === "obsidian_get_links") {
         const vp = getVaultPath(parsedArgs.vault_path);
-        const filePath = path4.join(vp, String(parsedArgs.file_path));
+        const filePath = path5.join(vp, String(parsedArgs.file_path));
         const content = await fs5.readFile(filePath, "utf-8");
         result = JSON.stringify(extractWikilinks(content), null, 2);
       } else if (toolName === "obsidian_move_note") {
         const vp = getVaultPath(parsedArgs.vault_path);
-        const source = path4.join(vp, String(parsedArgs.source_path));
-        const dest = path4.join(vp, String(parsedArgs.dest_path));
-        await fs5.mkdir(path4.dirname(dest), { recursive: true });
+        const source = path5.join(vp, String(parsedArgs.source_path));
+        const dest = path5.join(vp, String(parsedArgs.dest_path));
+        await fs5.mkdir(path5.dirname(dest), { recursive: true });
         await fs5.rename(source, dest);
         result = `Moved ${parsedArgs.source_path} to ${parsedArgs.dest_path}`;
       } else if (toolName === "obsidian_update_frontmatter") {
         const vp = getVaultPath(parsedArgs.vault_path);
-        const filePath = path4.join(vp, String(parsedArgs.file_path));
-        const key = String(parsedArgs.key);
-        let value = parsedArgs.value;
-        try {
-          value = JSON.parse(String(parsedArgs.value));
-        } catch (e) {
-        }
+        const filePath = path5.join(vp, String(parsedArgs.file_path));
         const fileContent = await fs5.readFile(filePath, "utf-8");
-        const parsed = (0, import_gray_matter2.default)(fileContent);
-        parsed.data[key] = value;
-        const updatedContent = import_gray_matter2.default.stringify(parsed.content, parsed.data);
-        await fs5.writeFile(filePath, updatedContent, "utf-8");
-        result = `Updated frontmatter "${key}" in ${parsedArgs.file_path}`;
+        let updateArg;
+        if (parsedArgs.updates) {
+          const updates = typeof parsedArgs.updates === "string" ? JSON.parse(parsedArgs.updates) : parsedArgs.updates;
+          updateArg = { updates };
+        } else {
+          updateArg = { key: String(parsedArgs.key), value: String(parsedArgs.value) };
+        }
+        await fs5.writeFile(filePath, applyFrontmatterUpdate(fileContent, updateArg), "utf-8");
+        result = `Updated frontmatter in ${parsedArgs.file_path}`;
       } else if (toolName === "obsidian_replace_section") {
         const vp = getVaultPath(parsedArgs.vault_path);
-        const filePath = path4.join(vp, String(parsedArgs.file_path));
+        const filePath = path5.join(vp, String(parsedArgs.file_path));
         const heading = String(parsedArgs.heading);
         const content = String(parsedArgs.content);
         const fileContent = await fs5.readFile(filePath, "utf-8");
@@ -57083,7 +57111,7 @@ Content: ${r.text}`).join("\n---\n");
         result = `Replaced section "${heading}" in ${parsedArgs.file_path}`;
       } else if (toolName === "obsidian_insert_at_heading") {
         const vp = getVaultPath(parsedArgs.vault_path);
-        const filePath = path4.join(vp, String(parsedArgs.file_path));
+        const filePath = path5.join(vp, String(parsedArgs.file_path));
         const heading = String(parsedArgs.heading);
         const content = String(parsedArgs.content);
         const position = parsedArgs.position || "end";
@@ -57096,14 +57124,14 @@ Content: ${r.text}`).join("\n---\n");
         const heading = String(parsedArgs.heading);
         const content = String(parsedArgs.content);
         const dateStr = (/* @__PURE__ */ new Date()).toISOString().split("T")[0];
-        const dailyFolder = await fs5.stat(path4.join(vp, "Daily Notes")).catch(() => null) ? "Daily Notes" : "";
+        const dailyFolder = await fs5.stat(path5.join(vp, "Daily Notes")).catch(() => null) ? "Daily Notes" : "";
         const fileName = `${dateStr}.md`;
-        const filePath = path4.join(vp, dailyFolder, fileName);
+        const filePath = path5.join(vp, dailyFolder, fileName);
         let fileContent = "";
         try {
           fileContent = await fs5.readFile(filePath, "utf-8");
         } catch (e) {
-          await fs5.mkdir(path4.dirname(filePath), { recursive: true });
+          await fs5.mkdir(path5.dirname(filePath), { recursive: true });
           fileContent = `# ${dateStr}
 
 `;
@@ -57121,6 +57149,82 @@ Content: ${r.text}`).join("\n---\n");
         }
         await fs5.writeFile(filePath, fileContent, "utf-8");
         result = `Appended to daily note under "${heading}"`;
+      } else if (toolName === "obsidian_replace_in_note") {
+        const vp = getVaultPath(parsedArgs.vault_path);
+        const filePath = path5.join(vp, String(parsedArgs.file_path));
+        const fileContent = await fs5.readFile(filePath, "utf-8");
+        const updated = replaceInNote(fileContent, String(parsedArgs.old_text), String(parsedArgs.new_text ?? ""));
+        await fs5.writeFile(filePath, updated, "utf-8");
+        result = `Replaced text in ${parsedArgs.file_path}`;
+      } else if (toolName === "obsidian_get_broken_links") {
+        const vp = getVaultPath(parsedArgs.vault_path);
+        const pattern = listNotesPattern(parsedArgs.subfolder ? String(parsedArgs.subfolder) : void 0);
+        const files = await Ze(pattern, { cwd: vp });
+        const allFiles = await Ze("**/*.md", { cwd: vp });
+        const nameSet = new Set(allFiles.map((f) => path5.basename(f, ".md").toLowerCase()));
+        const targetMap = /* @__PURE__ */ new Map();
+        for (const f of files) {
+          const content = await fs5.readFile(path5.join(vp, f), "utf-8").catch(() => "");
+          for (const link of extractWikilinks(content)) {
+            const target = stripHeadingFromLink(link);
+            if (!target) continue;
+            const arr = targetMap.get(target) ?? [];
+            arr.push(f);
+            targetMap.set(target, arr);
+          }
+        }
+        const broken = [];
+        for (const [target, refs] of targetMap) {
+          if (!nameSet.has(target.toLowerCase())) broken.push({ target, refs });
+        }
+        result = broken.length === 0 ? "No broken links found." : `Found ${broken.length} broken link(s):
+` + broken.map((b) => `[[${b.target}]] \u2014 in: ${b.refs.join(", ")}`).join("\n");
+      } else if (toolName === "validate_frontmatter") {
+        if (!parsedArgs.hook) {
+          process.exit(0);
+        }
+        const inputStr = await readStdin();
+        if (!inputStr) {
+          process.exit(0);
+        }
+        let input;
+        try {
+          input = JSON.parse(inputStr);
+        } catch {
+          process.exit(0);
+        }
+        const filePath = String(input.tool_input?.file_path ?? "");
+        const content = String(input.tool_input?.content ?? "");
+        if (!filePath || !content) {
+          process.exit(0);
+        }
+        let vp;
+        try {
+          vp = getVaultPath(input.tool_input?.vault_path || void 0);
+        } catch {
+          process.exit(0);
+        }
+        const schemaPath = path5.join(vp, ".obsidian-rag-schema.json");
+        let schema;
+        try {
+          schema = JSON.parse(await fs5.readFile(schemaPath, "utf-8"));
+        } catch {
+          process.exit(0);
+        }
+        const matchingRule = (schema.rules ?? []).find(
+          (r) => filePath.startsWith(r.prefix)
+        );
+        if (!matchingRule) {
+          process.exit(0);
+        }
+        const parsed = (0, import_gray_matter3.default)(content);
+        const missing = matchingRule.required.filter((field) => !(field in parsed.data));
+        if (missing.length > 0) {
+          console.warn(
+            `[obsidian-rag] Warning: "${filePath}" is missing frontmatter fields: ${missing.join(", ")}`
+          );
+        }
+        process.exit(0);
       } else {
         console.error(`Unknown tool: ${toolName}`);
         process.exit(1);
@@ -57291,16 +57395,17 @@ Content: ${r.text}`).join("\n---\n");
         },
         {
           name: "obsidian_update_frontmatter",
-          description: "Update YAML frontmatter of a note safely.",
+          description: "Update YAML frontmatter of a note safely. Supports single key/value or batch updates.",
           inputSchema: {
             type: "object",
             properties: {
               file_path: { type: "string", description: "Relative path to the note" },
-              key: { type: "string", description: 'Frontmatter key to update (e.g., "status", "tags")' },
-              value: { type: "string", description: "New value for the key (JSON stringified if array/object)" },
+              key: { type: "string", description: "Frontmatter key to update (single-key mode)" },
+              value: { type: "string", description: "New value for the key (JSON stringified if array/object; single-key mode)" },
+              updates: { type: "object", description: "JSON object of key/value pairs to set at once (batch mode, alternative to key+value)" },
               vault_path: { type: "string", description: "Optional vault path override" }
             },
-            required: ["file_path", "key", "value"]
+            required: ["file_path"]
           }
         },
         {
@@ -57344,6 +57449,31 @@ Content: ${r.text}`).join("\n---\n");
             },
             required: ["file_path", "heading", "content"]
           }
+        },
+        {
+          name: "obsidian_replace_in_note",
+          description: "Replace the first occurrence of a specific text string in a note. Use for surgical inline edits, e.g. adding a wikilink to existing text.",
+          inputSchema: {
+            type: "object",
+            properties: {
+              file_path: { type: "string", description: "Relative path to the note" },
+              old_text: { type: "string", description: "Exact text to find and replace" },
+              new_text: { type: "string", description: "Replacement text (default: empty string)" },
+              vault_path: { type: "string", description: "Optional vault path override" }
+            },
+            required: ["file_path", "old_text"]
+          }
+        },
+        {
+          name: "obsidian_get_broken_links",
+          description: "Find all wikilinks in the vault (or a subfolder) that point to non-existent notes. Returns broken links grouped by source file.",
+          inputSchema: {
+            type: "object",
+            properties: {
+              subfolder: { type: "string", description: "Limit scan to this subfolder (optional; default: entire vault)" },
+              vault_path: { type: "string", description: "Optional vault path override" }
+            }
+          }
         }
       ]
     };
@@ -57358,29 +57488,28 @@ Content: ${r.text}`).join("\n---\n");
       }
       if (name2 === "obsidian_list_notes") {
         const vp = getVaultPath(args2?.vault_path);
-        const sub = args2?.subfolder ? String(args2.subfolder) : "**";
-        const pattern = path4.join(sub, "*.md");
+        const pattern = listNotesPattern(args2?.subfolder ? String(args2.subfolder) : void 0);
         const files = await Ze(pattern, { cwd: vp });
         return { content: [{ type: "text", text: JSON.stringify(files.slice(0, 100), null, 2) + (files.length > 100 ? `
 ...and ${files.length - 100} more.` : "") }] };
       }
       if (name2 === "obsidian_read_note") {
         const vp = getVaultPath(args2?.vault_path);
-        const filePath = path4.join(vp, String(args2?.file_path));
+        const filePath = path5.join(vp, String(args2?.file_path));
         const content = await fs5.readFile(filePath, "utf-8");
         return { content: [{ type: "text", text: content }] };
       }
       if (name2 === "obsidian_create_note") {
         const vp = getVaultPath(args2?.vault_path);
-        const filePath = path4.join(vp, String(args2?.file_path));
+        const filePath = path5.join(vp, String(args2?.file_path));
         const content = String(args2?.content || "");
-        await fs5.mkdir(path4.dirname(filePath), { recursive: true });
+        await fs5.mkdir(path5.dirname(filePath), { recursive: true });
         await fs5.writeFile(filePath, content, "utf-8");
         return { content: [{ type: "text", text: `Created note: ${args2?.file_path}` }] };
       }
       if (name2 === "obsidian_append_note") {
         const vp = getVaultPath(args2?.vault_path);
-        const filePath = path4.join(vp, String(args2?.file_path));
+        const filePath = path5.join(vp, String(args2?.file_path));
         const content = String(args2?.content || "");
         await fs5.appendFile(filePath, "\n" + content, "utf-8");
         return { content: [{ type: "text", text: `Appended to note: ${args2?.file_path}` }] };
@@ -57388,14 +57517,14 @@ Content: ${r.text}`).join("\n---\n");
       if (name2 === "obsidian_get_daily_note") {
         const vp = getVaultPath(args2?.vault_path);
         const dateStr = (/* @__PURE__ */ new Date()).toISOString().split("T")[0];
-        const dailyFolder = await fs5.stat(path4.join(vp, "Daily Notes")).catch(() => null) ? "Daily Notes" : "";
+        const dailyFolder = await fs5.stat(path5.join(vp, "Daily Notes")).catch(() => null) ? "Daily Notes" : "";
         const fileName = `${dateStr}.md`;
-        const filePath = path4.join(vp, dailyFolder, fileName);
+        const filePath = path5.join(vp, dailyFolder, fileName);
         let content = "";
         try {
           content = await fs5.readFile(filePath, "utf-8");
         } catch (e) {
-          await fs5.mkdir(path4.dirname(filePath), { recursive: true });
+          await fs5.mkdir(path5.dirname(filePath), { recursive: true });
           content = `# ${dateStr}
 
 `;
@@ -57414,7 +57543,7 @@ Content: ${r.text}`).join("\n---\n");
             continue;
           }
           try {
-            const content = await fs5.readFile(path4.join(vp, f), "utf-8");
+            const content = await fs5.readFile(path5.join(vp, f), "utf-8");
             if (content.toLowerCase().includes(query)) matches.push(f);
           } catch (e) {
           }
@@ -57458,7 +57587,7 @@ Content: ${r.text}
           const batch = files.slice(i2, i2 + batchSize);
           await Promise.all(batch.map(async (f) => {
             try {
-              const content = await fs5.readFile(path4.join(vp, f), "utf-8");
+              const content = await fs5.readFile(path5.join(vp, f), "utf-8");
               if (linkRegex.test(content)) {
                 backlinks.push(f);
               }
@@ -57474,37 +57603,29 @@ Content: ${r.text}
       }
       if (name2 === "obsidian_get_links") {
         const vp = getVaultPath(args2?.vault_path);
-        const filePath = path4.join(vp, String(args2?.file_path));
+        const filePath = path5.join(vp, String(args2?.file_path));
         const content = await fs5.readFile(filePath, "utf-8");
         return { content: [{ type: "text", text: JSON.stringify(extractWikilinks(content), null, 2) }] };
       }
       if (name2 === "obsidian_move_note") {
         const vp = getVaultPath(args2?.vault_path);
-        const source = path4.join(vp, String(args2?.source_path));
-        const dest = path4.join(vp, String(args2?.dest_path));
-        await fs5.mkdir(path4.dirname(dest), { recursive: true });
+        const source = path5.join(vp, String(args2?.source_path));
+        const dest = path5.join(vp, String(args2?.dest_path));
+        await fs5.mkdir(path5.dirname(dest), { recursive: true });
         await fs5.rename(source, dest);
         return { content: [{ type: "text", text: `Moved ${args2?.source_path} to ${args2?.dest_path}` }] };
       }
       if (name2 === "obsidian_update_frontmatter") {
         const vp = getVaultPath(args2?.vault_path);
-        const filePath = path4.join(vp, String(args2?.file_path));
-        const key = String(args2?.key);
-        let value = args2?.value;
-        try {
-          value = JSON.parse(String(args2?.value));
-        } catch (e) {
-        }
+        const filePath = path5.join(vp, String(args2?.file_path));
         const fileContent = await fs5.readFile(filePath, "utf-8");
-        const parsed = (0, import_gray_matter2.default)(fileContent);
-        parsed.data[key] = value;
-        const updatedContent = import_gray_matter2.default.stringify(parsed.content, parsed.data);
-        await fs5.writeFile(filePath, updatedContent, "utf-8");
-        return { content: [{ type: "text", text: `Updated frontmatter "${key}" in ${args2?.file_path}` }] };
+        const updateArg = args2?.updates && typeof args2.updates === "object" ? { updates: args2.updates } : { key: String(args2?.key), value: String(args2?.value) };
+        await fs5.writeFile(filePath, applyFrontmatterUpdate(fileContent, updateArg), "utf-8");
+        return { content: [{ type: "text", text: `Updated frontmatter in ${args2?.file_path}` }] };
       }
       if (name2 === "obsidian_replace_section") {
         const vp = getVaultPath(args2?.vault_path);
-        const filePath = path4.join(vp, String(args2?.file_path));
+        const filePath = path5.join(vp, String(args2?.file_path));
         const heading = String(args2?.heading);
         const content = String(args2?.content);
         const fileContent = await fs5.readFile(filePath, "utf-8");
@@ -57515,7 +57636,7 @@ Content: ${r.text}
       }
       if (name2 === "obsidian_insert_at_heading") {
         const vp = getVaultPath(args2?.vault_path);
-        const filePath = path4.join(vp, String(args2?.file_path));
+        const filePath = path5.join(vp, String(args2?.file_path));
         const heading = String(args2?.heading);
         const content = String(args2?.content);
         const position = args2?.position || "end";
@@ -57529,14 +57650,14 @@ Content: ${r.text}
         const heading = String(args2?.heading);
         const content = String(args2?.content);
         const dateStr = (/* @__PURE__ */ new Date()).toISOString().split("T")[0];
-        const dailyFolder = await fs5.stat(path4.join(vp, "Daily Notes")).catch(() => null) ? "Daily Notes" : "";
+        const dailyFolder = await fs5.stat(path5.join(vp, "Daily Notes")).catch(() => null) ? "Daily Notes" : "";
         const fileName = `${dateStr}.md`;
-        const filePath = path4.join(vp, dailyFolder, fileName);
+        const filePath = path5.join(vp, dailyFolder, fileName);
         let fileContent = "";
         try {
           fileContent = await fs5.readFile(filePath, "utf-8");
         } catch (e) {
-          await fs5.mkdir(path4.dirname(filePath), { recursive: true });
+          await fs5.mkdir(path5.dirname(filePath), { recursive: true });
           fileContent = `# ${dateStr}
 
 `;
@@ -57554,6 +57675,42 @@ Content: ${r.text}
         }
         await fs5.writeFile(filePath, fileContent, "utf-8");
         return { content: [{ type: "text", text: `Appended to daily note under "${heading}"` }] };
+      }
+      if (name2 === "obsidian_replace_in_note") {
+        const vp = getVaultPath(args2?.vault_path);
+        const filePath = path5.join(vp, String(args2?.file_path));
+        const fileContent = await fs5.readFile(filePath, "utf-8");
+        const updated = replaceInNote(fileContent, String(args2?.old_text), String(args2?.new_text ?? ""));
+        await fs5.writeFile(filePath, updated, "utf-8");
+        return { content: [{ type: "text", text: `Replaced text in ${args2?.file_path}` }] };
+      }
+      if (name2 === "obsidian_get_broken_links") {
+        const vp = getVaultPath(args2?.vault_path);
+        const pattern = listNotesPattern(args2?.subfolder ? String(args2.subfolder) : void 0);
+        const files = await Ze(pattern, { cwd: vp });
+        const allFiles = await Ze("**/*.md", { cwd: vp });
+        const nameSet = new Set(allFiles.map((f) => path5.basename(f, ".md").toLowerCase()));
+        const targetMap = /* @__PURE__ */ new Map();
+        for (const f of files) {
+          const content = await fs5.readFile(path5.join(vp, f), "utf-8").catch(() => "");
+          for (const link of extractWikilinks(content)) {
+            const target = stripHeadingFromLink(link);
+            if (!target) continue;
+            const arr = targetMap.get(target) ?? [];
+            arr.push(f);
+            targetMap.set(target, arr);
+          }
+        }
+        const broken = [];
+        for (const [target, refs] of targetMap) {
+          if (!nameSet.has(target.toLowerCase())) broken.push({ target, refs });
+        }
+        if (broken.length === 0) {
+          return { content: [{ type: "text", text: "No broken links found." }] };
+        }
+        const lines = broken.map((b) => `[[${b.target}]] \u2014 in: ${b.refs.join(", ")}`).join("\n");
+        return { content: [{ type: "text", text: `Found ${broken.length} broken link(s):
+${lines}` }] };
       }
       throw new McpError(ErrorCode.MethodNotFound, `Unknown tool: ${name2}`);
     } catch (error2) {
