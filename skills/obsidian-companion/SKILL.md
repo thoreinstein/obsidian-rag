@@ -30,6 +30,8 @@ You are an expert companion for the user's Obsidian Vault. You can read, write, 
 | Find outgoing links | `obsidian_get_links` |
 | Build/rebuild the index | `obsidian_rag_index` |
 | Set vault path | `obsidian_set_vault` |
+| Replace a specific text string inline | `obsidian_replace_in_note` |
+| Find unresolved wikilinks | `obsidian_get_broken_links` |
 
 ## Initialization
 
