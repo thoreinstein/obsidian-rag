@@ -2,12 +2,24 @@
   "hooks": {
     "PostToolUse": [
       {
-        "matcher": "obsidian_create_note|obsidian_append_note|obsidian_update_frontmatter|obsidian_append_daily_log|obsidian_replace_section|obsidian_insert_at_heading",
+        "matcher": "obsidian_create_note|obsidian_append_note|obsidian_update_frontmatter|obsidian_append_daily_log|obsidian_replace_section|obsidian_insert_at_heading|obsidian_replace_in_note",
         "hooks": [
           {
             "type": "command",
             "command": "${CLAUDE_PLUGIN_ROOT}/scripts/reindex-note.sh",
             "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "obsidian_create_note",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/validate-frontmatter.sh",
+            "timeout": 10
           }
         ]
       }
