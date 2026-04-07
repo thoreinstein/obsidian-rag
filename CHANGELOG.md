@@ -5,6 +5,29 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-04-07
+
+### Added
+
+- **Skills**: cross-linker, vault-lint, wiki-ingest, compound, moc-update, link-audit
+- **Tools**: `obsidian_replace_in_note`, `obsidian_get_broken_links`
+- **Hooks**: PreToolUse frontmatter validation (blocks missing fields), SessionStart incremental reindex
+- Chunking module extracted from VaultIndexer for reuse
+- `obsidian_replace_section` and `obsidian_insert_at_heading` tools
+- Vitest test infrastructure and GitHub Actions CI
+- MIT license and package metadata
+- README
+
+### Fixed
+
+- Prototype pollution guard in `applyFrontmatterUpdate`
+- Exit code propagation in `validate-frontmatter.sh`
+
+### Changed
+
+- `list_notes` now supports recursive subfolder listing
+- Frontmatter batch operations via pure helper functions
+
 ## [1.0.0] - 2026-02-28
 
 ### Added
@@ -24,4 +47,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - PostToolUse hook for automatic reindexing
 - Configurable chunking via environment variables
 
+[1.2.0]: https://github.com/thoreinstein/obsidian-rag/releases/tag/v1.2.0
 [1.0.0]: https://github.com/thoreinstein/obsidian-rag/releases/tag/v1.0.0

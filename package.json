@@ -1,6 +1,6 @@
 {
   "name": "obsidian-rag",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "description": "Obsidian vault integration with local RAG capabilities for Claude Code",
   "main": "index.js",
   "scripts": {
