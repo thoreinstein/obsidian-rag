@@ -10,8 +10,18 @@ A [Claude Code](https://claude.com/claude-code) plugin that exposes your [Obsidi
 
 ## Installation
 
+### From the marketplace
+
+In Claude Code, run:
+
+```
+/plugin marketplace add thoreinstein/claude-plugins
+/plugin install obsidian-rag@thoreinstein-plugins
+```
+
+### Manual
+
 ```bash
-# Clone into your Claude Code plugins directory
 git clone https://github.com/thoreinstein/obsidian-rag.git ~/.claude/plugins/obsidian-rag
 cd ~/.claude/plugins/obsidian-rag
 npm install
