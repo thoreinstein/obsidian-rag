@@ -18,8 +18,11 @@ A [Claude Code](https://claude.com/claude-code) plugin that connects your [Obsid
 
 ### From the marketplace
 
+In Claude Code, run:
+
 ```
-/install-plugin thoreinstein/obsidian-rag
+/plugin marketplace add thoreinstein/claude-plugins
+/plugin install obsidian-rag@thoreinstein-plugins
 ```
 
 ### Manual
