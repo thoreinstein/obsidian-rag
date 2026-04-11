@@ -18,8 +18,9 @@ function chunkingOptionsFromEnv(): ChunkingOptions {
   return { minChunkChars: min, maxChunkChars: max, targetChunkChars: target };
 }
 
-const DB_PATH = path.join(os.homedir(), '.obsidian-rag-lancedb');
-const HASH_PATH = path.join(os.homedir(), '.obsidian-rag-file-hashes.json');
+const DATA_DIR = process.env.CLAUDE_PLUGIN_DATA || os.homedir();
+const DB_PATH = path.join(DATA_DIR, '.obsidian-rag-lancedb');
+const HASH_PATH = path.join(DATA_DIR, '.obsidian-rag-file-hashes.json');
 
 interface NoteChunk {
   id: string;
@@ -129,6 +130,7 @@ export class VaultIndexer {
               await this.table.delete(`path = '${relativePath.replace(/'/g, "''")}'`);
               await this.table.add(chunkRows);
           }
+          await this.table.optimize();
           console.error(`Indexed ${chunks.length} chunks for ${relativePath}.`);
           return { success: true, chunks: chunks.length };
       }
@@ -351,6 +353,11 @@ export class VaultIndexer {
       if (pendingChunks.length > 0) {
         await persistChunks(pendingChunks);
       }
+    }
+
+    // Compact fragments and clean up old versions to prevent stale references
+    if (this.table) {
+      await this.table.optimize();
     }
 
     // Save updated hashes
