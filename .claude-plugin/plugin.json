@@ -2,5 +2,56 @@
   "name": "obsidian-rag",
   "version": "1.2.0",
   "description": "Obsidian vault integration with local RAG capabilities for Claude Code",
-  "repository": "https://github.com/thoreinstein/obsidian-rag"
+  "repository": "https://github.com/thoreinstein/obsidian-rag",
+  "mcpServers": {
+    "obsidian-rag": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/dist/index.js"],
+      "env": {
+        "NODE_PATH": "${CLAUDE_PLUGIN_DATA}/node_modules"
+      }
+    }
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "obsidian_create_note|obsidian_append_note|obsidian_update_frontmatter|obsidian_append_daily_log|obsidian_replace_section|obsidian_insert_at_heading|obsidian_replace_in_note",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/reindex-note.sh",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "obsidian_create_note",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/validate-frontmatter.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "diff -q \"${CLAUDE_PLUGIN_ROOT}/package.json\" \"${CLAUDE_PLUGIN_DATA}/package.json\" >/dev/null 2>&1 || (cd \"${CLAUDE_PLUGIN_DATA}\" && cp \"${CLAUDE_PLUGIN_ROOT}/package.json\" . && npm install --production) || rm -f \"${CLAUDE_PLUGIN_DATA}/package.json\"",
+            "timeout": 120
+          },
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/session-init.sh",
+            "timeout": 120
+          }
+        ]
+      }
+    ]
+  }
 }
