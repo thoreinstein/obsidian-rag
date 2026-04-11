@@ -56509,8 +56509,9 @@ function chunkingOptionsFromEnv() {
   const target = Number.isFinite(targetRaw) && targetRaw > min2 ? Math.floor(targetRaw) : 700;
   return { minChunkChars: min2, maxChunkChars: max2, targetChunkChars: target };
 }
-var DB_PATH = path3.join(os2.homedir(), ".obsidian-rag-lancedb");
-var HASH_PATH = path3.join(os2.homedir(), ".obsidian-rag-file-hashes.json");
+var DATA_DIR = process.env.CLAUDE_PLUGIN_DATA || os2.homedir();
+var DB_PATH = path3.join(DATA_DIR, ".obsidian-rag-lancedb");
+var HASH_PATH = path3.join(DATA_DIR, ".obsidian-rag-file-hashes.json");
 var VaultIndexer = class {
   db = null;
   table = null;
@@ -56593,6 +56594,7 @@ var VaultIndexer = class {
           await this.table.delete(`path = '${relativePath.replace(/'/g, "''")}'`);
           await this.table.add(chunkRows);
         }
+        await this.table.optimize();
         console.error(`Indexed ${chunks.length} chunks for ${relativePath}.`);
         return { success: true, chunks: chunks.length };
       }
@@ -56776,6 +56778,9 @@ var VaultIndexer = class {
         await persistChunks(pendingChunks);
       }
     }
+    if (this.table) {
+      await this.table.optimize();
+    }
     await fs4.writeFile(HASH_PATH, JSON.stringify(currentHashes));
     if (canIncremental) {
       console.error(`Incremental update: ${indexedChunks} chunks embedded, ${deletedPaths.length} files removed.`);
@@ -56895,7 +56900,7 @@ try {
 }
 var VAULT_PATH = process.env.OBSIDIAN_VAULT_PATH || null;
 var indexer = new VaultIndexer();
-var CONFIG_PATH = path5.join(os3.homedir(), ".obsidian-rag.config.json");
+var CONFIG_PATH = path5.join(process.env.CLAUDE_PLUGIN_DATA || os3.homedir(), ".obsidian-rag.config.json");
 async function saveConfig(vaultPath) {
   try {
     await fs5.writeFile(CONFIG_PATH, JSON.stringify({ vault_path: vaultPath }), "utf-8");

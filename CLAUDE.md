@@ -27,9 +27,11 @@ The build uses esbuild to bundle into `dist/index.js` (committed to the repo). N
 
 ## Data Paths
 
-- Config: `~/.obsidian-rag.config.json`
-- LanceDB: `~/.obsidian-rag-lancedb/`
-- File hashes: `~/.obsidian-rag-file-hashes.json`
+When running as an installed plugin, all state is stored in `${CLAUDE_PLUGIN_DATA}/` (persistent across plugin updates). Falls back to `~/` for development/CLI usage.
+
+- Config: `.obsidian-rag.config.json`
+- LanceDB: `.obsidian-rag-lancedb/`
+- File hashes: `.obsidian-rag-file-hashes.json`
 
 ## Environment Variables
 
@@ -42,10 +44,8 @@ The build uses esbuild to bundle into `dist/index.js` (committed to the repo). N
 ## Plugin Structure
 
 ```
-.claude-plugin/plugin.json   # Plugin manifest
-.mcp.json                    # MCP server config
+.claude-plugin/plugin.json   # Plugin manifest (includes MCP server config and hooks)
 skills/                      # 7 skills (obsidian-companion, research, journal, index, vault, search, links)
 agents/                      # 2 agents (researcher, librarian)
-hooks/hooks.json             # PostToolUse reindex hook + SessionStart vault status
 scripts/                     # Hook shell scripts
 ```
