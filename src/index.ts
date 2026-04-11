@@ -40,7 +40,7 @@ import { extractWikilinks, findSectionRange, replaceSection, insertAtHeading, li
 
 let VAULT_PATH: string | null = process.env.OBSIDIAN_VAULT_PATH || null;
 const indexer = new VaultIndexer();
-const CONFIG_PATH = path.join(os.homedir(), '.obsidian-rag.config.json');
+const CONFIG_PATH = path.join(process.env.CLAUDE_PLUGIN_DATA || os.homedir(), '.obsidian-rag.config.json');
 
 async function saveConfig(vaultPath: string) {
     try {
