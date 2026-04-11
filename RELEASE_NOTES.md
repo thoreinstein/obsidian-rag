@@ -1,34 +1,23 @@
-# Release Notes — v1.2.0
+# Release Notes — v1.2.1
 
 ## Summary
 
-Major expansion of vault management capabilities. Adds six new skills for vault-wide knowledge workflows (cross-linking, linting, ingestion, compounding, MOC updates, and link auditing), two new MCP tools, frontmatter validation hooks, and incremental reindexing on session start.
-
-## New Features
-
-### Skills
-- **cross-linker** — discovers unlinked mentions of vault concepts and inserts wikilinks
-- **vault-lint** — audits frontmatter compliance, provenance drift, stale content, and MOC coverage
-- **wiki-ingest** — distills external sources into vault-native notes with deduplication and provenance tracking
-- **compound** — promotes cross-project knowledge to the global Engineering/ folder
-- **moc-update** — suggests MOC placements for new Engineering/ notes
-- **link-audit** — audits vault link health: broken wikilinks, orphaned notes, semantic clusters
-
-### Tools
-- **obsidian_replace_in_note** — find-and-replace within a note's body
-- **obsidian_get_broken_links** — detect broken wikilinks across the vault
-
-### Hooks
-- **PreToolUse frontmatter validation** — blocks note creation missing required frontmatter fields (type, project, status, tags, created)
-- **SessionStart incremental reindex** — automatically reindexes changed notes on session start
+Bug fix and open-source readiness release. Fixes a LanceDB stale fragment error that broke incremental reindexing, consolidates plugin configuration to prevent development conflicts, moves plugin state to the persistent data directory, and adds auto-installation of native dependencies.
 
 ## Bug Fixes
 
-- Guard against prototype pollution in `applyFrontmatterUpdate`
-- Propagate node exit code in `validate-frontmatter.sh` so the PreToolUse hook actually blocks
+- **LanceDB stale fragment error** — incremental reindex failed with "Not found" errors after a full reindex due to uncompacted data fragments. Now calls `table.optimize()` after both full and single-file indexing to compact fragments and clean up old manifest versions.
 
 ## Infrastructure
 
-- Added vitest and test infrastructure
-- GitHub Actions CI workflow (type-check, test, build)
-- MIT license and package metadata
+- **Plugin config consolidation** — `.mcp.json` and `hooks/hooks.json` moved inline into `plugin.json`. Eliminates a conflict where Claude Code misread these as project-level configs when developing inside the plugin repo, blocking the user's global MCP servers.
+- **Persistent plugin data** — LanceDB, file hashes, and config now stored in `CLAUDE_PLUGIN_DATA` (persistent across plugin updates). Falls back to `~/` for development and CLI usage.
+- **Auto dependency install** — native dependencies (`@lancedb/lancedb`, `onnxruntime-node`, `sharp`) are automatically installed on first session start via a `SessionStart` hook. No more manual `npm install` after plugin installation.
+- **Dependency updates** — @lancedb/lancedb 0.23→0.27, esbuild 0.27→0.28, TypeScript 5.9→6.0, sharp 0.32→0.34, vitest 4.0→4.1, @modelcontextprotocol/sdk 1.27→1.29.
+
+## Open Source Readiness
+
+- Comprehensive README rewrite with full documentation of all tools, skills, agents, and hooks
+- Added CONTRIBUTING.md, CODE_OF_CONDUCT.md, SECURITY.md
+- Added GitHub issue templates (bug report, feature request) and PR template
+- Added repository, homepage, and bugs metadata to package.json
