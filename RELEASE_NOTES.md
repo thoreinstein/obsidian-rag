@@ -1,23 +1,18 @@
-# Release Notes — v1.2.1
+# Release Notes — v1.2.2
 
 ## Summary
 
-Bug fix and open-source readiness release. Fixes a LanceDB stale fragment error that broke incremental reindexing, consolidates plugin configuration to prevent development conflicts, moves plugin state to the persistent data directory, and adds auto-installation of native dependencies.
+Security release. Updates the `sharp` runtime dependency to a build with patched libvips/librsvg, and refreshes the dependency tree to clear open Dependabot advisories.
 
-## Bug Fixes
+## Security
 
-- **LanceDB stale fragment error** — incremental reindex failed with "Not found" errors after a full reindex due to uncompacted data fragments. Now calls `table.optimize()` after both full and single-file indexing to compact fragments and clean up old manifest versions.
+- **sharp 0.34.5 → 0.35.6**: fixes the high-severity libvips/librsvg advisories (GHSA-f88m-g3jw-g9cj, CVE-2026-33327, CVE-2026-33328, CVE-2026-35590, CVE-2026-35591, and the librsvg CVE-2026-96889 advisory). An npm `overrides` entry forces `@xenova/transformers` onto the same patched version.
+- **Dev/bundled dependencies**: lockfile regenerated so `@modelcontextprotocol/sdk` (1.32.2), `hono`, `@hono/node-server`, `vite`, `vitest`, `fast-uri`, `cross-spawn`, `proxy-addr`, `postcss`, `js-yaml`, `glob`/`minimatch`, and other transitive packages resolve to patched versions. `dist/index.js` rebuilt.
 
-## Infrastructure
+## Upgrading
 
-- **Plugin config consolidation** — `.mcp.json` and `hooks/hooks.json` moved inline into `plugin.json`. Eliminates a conflict where Claude Code misread these as project-level configs when developing inside the plugin repo, blocking the user's global MCP servers.
-- **Persistent plugin data** — LanceDB, file hashes, and config now stored in `CLAUDE_PLUGIN_DATA` (persistent across plugin updates). Falls back to `~/` for development and CLI usage.
-- **Auto dependency install** — native dependencies (`@lancedb/lancedb`, `onnxruntime-node`, `sharp`) are automatically installed on first session start via a `SessionStart` hook. No more manual `npm install` after plugin installation.
-- **Dependency updates** — @lancedb/lancedb 0.23→0.27, esbuild 0.27→0.28, TypeScript 5.9→6.0, sharp 0.32→0.34, vitest 4.0→4.1, @modelcontextprotocol/sdk 1.27→1.29.
+Existing installs pick this up automatically: the `SessionStart` hook detects the changed `package.json` and reinstalls native dependencies in the plugin data directory.
 
-## Open Source Readiness
+## Known Issues
 
-- Comprehensive README rewrite with full documentation of all tools, skills, agents, and hooks
-- Added CONTRIBUTING.md, CODE_OF_CONDUCT.md, SECURITY.md
-- Added GitHub issue templates (bug report, feature request) and PR template
-- Added repository, homepage, and bugs metadata to package.json
+- `protobufjs@6`, pulled in by `@xenova/transformers` → `onnxruntime-web` → `onnx-proto`, is still flagged by `npm audit`. It is not part of the shipped bundle. Clearing it requires migrating to `@huggingface/transformers` v3, which is out of scope for this patch release.

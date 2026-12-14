@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.2] - 2026-12-14
+
+### Security
+
+- Bumped `sharp` (runtime dependency) to `^0.35.6` to pick up patched libvips/librsvg builds (GHSA-f88m-g3jw-g9cj and the librsvg advisory). Added an npm `overrides` entry so `@xenova/transformers` resolves the same patched copy instead of its nested `sharp@0.32`.
+- Regenerated `package-lock.json` to pull patched transitive dev dependencies: `@modelcontextprotocol/sdk` 1.32, `hono` 4.13, `@hono/node-server` 2.1, `vite` 8.4, `vitest` 4.1.12, `fast-uri`, `cross-spawn`, `proxy-addr`, `postcss`, `js-yaml`, `nanoid`, `qs`, `ip-address`, `brace-expansion`, `source-map-js`, and others.
+- Bumped `glob` to `^14.0.9` (fixes `glob`/`minimatch` advisories).
+
+### Changed
+
+- Rebuilt `dist/index.js` against the updated dependencies.
+
+### Known issues
+
+- `protobufjs@6` (via `@xenova/transformers` → `onnxruntime-web` → `onnx-proto`) remains flagged. It is not included in the shipped bundle; fixing it requires migrating off `@xenova/transformers` 2.x.
+
 ## [1.2.1] - 2026-04-11
 
 ### Fixed
@@ -67,6 +83,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - PostToolUse hook for automatic reindexing
 - Configurable chunking via environment variables
 
+[1.2.2]: https://github.com/thoreinstein/obsidian-rag/releases/tag/v1.2.2
 [1.2.1]: https://github.com/thoreinstein/obsidian-rag/releases/tag/v1.2.1
 [1.2.0]: https://github.com/thoreinstein/obsidian-rag/releases/tag/v1.2.0
 [1.0.0]: https://github.com/thoreinstein/obsidian-rag/releases/tag/v1.0.0
